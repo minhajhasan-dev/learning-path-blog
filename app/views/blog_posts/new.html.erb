@@ -1,0 +1,13 @@
+<div class="mx-auto max-w-2xl">
+  <div class="mb-6">
+    <%= link_to "← Back to all posts", blog_posts_path, class: "text-sm font-medium text-primary-500 transition hover:text-primary-700" %>
+  </div>
+
+  <div class="rounded-2xl border border-surface-200 bg-white p-8 shadow-sm">
+    <h1 class="mb-6 text-2xl font-extrabold tracking-tight text-surface-900">
+      Create New Post
+    </h1>
+
+    <%= render "form", blog_post: @blog_post %>
+  </div>
+</div>

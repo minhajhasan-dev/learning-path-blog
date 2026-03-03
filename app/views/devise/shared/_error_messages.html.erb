@@ -1,0 +1,14 @@
+<% if resource.errors.any? %>
+  <div class="rounded-xl border border-danger-500/30 bg-danger-500/10 p-4 mb-6" data-turbo-temporary>
+    <p class="text-sm font-semibold text-danger-600 mb-2">
+      <%= I18n.t("errors.messages.not_saved",
+                 count: resource.errors.count,
+                 resource: resource.class.model_name.human.downcase) %>
+    </p>
+    <ul class="list-disc list-inside space-y-1 text-sm text-danger-600">
+      <% resource.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

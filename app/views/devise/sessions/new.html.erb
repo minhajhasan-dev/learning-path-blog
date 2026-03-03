@@ -1,0 +1,48 @@
+<div class="mx-auto max-w-md">
+  <div class="rounded-2xl border border-surface-200 bg-white p-8 shadow-sm">
+    <!-- Header -->
+    <div class="mb-8 text-center">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary-100">
+        <svg class="h-7 w-7 text-primary-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" />
+        </svg>
+      </div>
+      <h1 class="text-2xl font-extrabold tracking-tight text-surface-900">Welcome back</h1>
+      <p class="mt-1 text-sm text-surface-700">Sign in to your account to continue</p>
+    </div>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+      <div>
+        <%= f.label :email, class: "block text-sm font-semibold text-surface-800 mb-1.5" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email",
+              placeholder: "you@example.com",
+              class: "w-full rounded-xl border border-surface-300 bg-white px-4 py-3 text-surface-900 shadow-sm transition placeholder:text-surface-700 focus:border-primary-400 focus:ring-2 focus:ring-primary-200 focus:outline-none" %>
+      </div>
+
+      <div>
+        <%= f.label :password, class: "block text-sm font-semibold text-surface-800 mb-1.5" %>
+        <%= f.password_field :password, autocomplete: "current-password",
+              placeholder: "••••••••",
+              class: "w-full rounded-xl border border-surface-300 bg-white px-4 py-3 text-surface-900 shadow-sm transition placeholder:text-surface-700 focus:border-primary-400 focus:ring-2 focus:ring-primary-200 focus:outline-none" %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <div class="flex items-center justify-between">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <%= f.check_box :remember_me, class: "h-4 w-4 rounded border-surface-300 text-primary-500 focus:ring-primary-200" %>
+            <span class="text-sm text-surface-700">Remember me</span>
+          </label>
+          <% if devise_mapping.recoverable? %>
+            <%= link_to "Forgot password?", new_password_path(resource_name), class: "text-sm font-medium text-primary-500 transition hover:text-primary-700" %>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="pt-2">
+        <%= f.submit "Sign in", class: "w-full cursor-pointer rounded-xl bg-primary-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-600 hover:shadow-md active:scale-[0.98]" %>
+      </div>
+    <% end %>
+
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

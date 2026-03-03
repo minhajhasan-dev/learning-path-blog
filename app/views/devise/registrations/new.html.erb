@@ -1,0 +1,50 @@
+<div class="mx-auto max-w-md">
+  <div class="rounded-2xl border border-surface-200 bg-white p-8 shadow-sm">
+    <!-- Header -->
+    <div class="mb-8 text-center">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary-100">
+        <svg class="h-7 w-7 text-primary-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+        </svg>
+      </div>
+      <h1 class="text-2xl font-extrabold tracking-tight text-surface-900">Create an account</h1>
+      <p class="mt-1 text-sm text-surface-700">Join the community and start writing</p>
+    </div>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div>
+        <%= f.label :email, class: "block text-sm font-semibold text-surface-800 mb-1.5" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email",
+              placeholder: "you@example.com",
+              class: "w-full rounded-xl border border-surface-300 bg-white px-4 py-3 text-surface-900 shadow-sm transition placeholder:text-surface-700 focus:border-primary-400 focus:ring-2 focus:ring-primary-200 focus:outline-none" %>
+      </div>
+
+      <div>
+        <div class="flex items-baseline justify-between mb-1.5">
+          <%= f.label :password, class: "block text-sm font-semibold text-surface-800" %>
+          <% if @minimum_password_length %>
+            <span class="text-xs text-surface-700">(<%= @minimum_password_length %> characters min)</span>
+          <% end %>
+        </div>
+        <%= f.password_field :password, autocomplete: "new-password",
+              placeholder: "••••••••",
+              class: "w-full rounded-xl border border-surface-300 bg-white px-4 py-3 text-surface-900 shadow-sm transition placeholder:text-surface-700 focus:border-primary-400 focus:ring-2 focus:ring-primary-200 focus:outline-none" %>
+      </div>
+
+      <div>
+        <%= f.label :password_confirmation, "Confirm password", class: "block text-sm font-semibold text-surface-800 mb-1.5" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password",
+              placeholder: "••••••••",
+              class: "w-full rounded-xl border border-surface-300 bg-white px-4 py-3 text-surface-900 shadow-sm transition placeholder:text-surface-700 focus:border-primary-400 focus:ring-2 focus:ring-primary-200 focus:outline-none" %>
+      </div>
+
+      <div class="pt-2">
+        <%= f.submit "Create account", class: "w-full cursor-pointer rounded-xl bg-primary-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-600 hover:shadow-md active:scale-[0.98]" %>
+      </div>
+    <% end %>
+
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

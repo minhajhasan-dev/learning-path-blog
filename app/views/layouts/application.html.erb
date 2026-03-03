@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Blog</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="A modern blogging platform">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-surface-50 font-[family-name:var(--font-body)] text-surface-800 antialiased">
+    <%= render "layouts/nav" %>
+
+    <% if notice.present? %>
+      <div class="mx-auto max-w-4xl px-4 pt-4">
+        <div class="rounded-xl border border-success-500/30 bg-success-500/10 px-4 py-3 text-sm font-medium text-success-600">
+          <%= notice %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if alert.present? %>
+      <div class="mx-auto max-w-4xl px-4 pt-4">
+        <div class="rounded-xl border border-danger-500/30 bg-danger-500/10 px-4 py-3 text-sm font-medium text-danger-600">
+          <%= alert %>
+        </div>
+      </div>
+    <% end %>
+
+    <main class="mx-auto max-w-4xl min-h-[calc(100vh-160px)] px-4 py-10">
+      <%= yield %>
+    </main>
+
+    <footer class="border-t border-surface-200 py-8 text-center text-sm text-surface-700">
+      <p>&copy; <%= Date.today.year %> Blog &mdash; Built with Ruby on Rails</p>
+    </footer>
+  </body>
+</html>
